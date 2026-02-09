@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spinal Seminar Posters - Master Template</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* A3 Print Specifications - 297mm × 420mm */
+        @page {
+            size: A3 portrait;
+            margin: 0;
+        }
+
+        body {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+            background-color: #f3f4f6;
+        }
+
+        @media print {
+            body {
+                background-color: white;
+                margin: 0;
+                padding: 0;
+            }
+
+            .no-print {
+                display: none;
+            }
+        }
+
+        .page {
+            width: 297mm;
+            height: 420mm;
+            /* Exact A3 height */
+            overflow: hidden;
+            page-break-after: always;
+            page-break-inside: avoid;
+            position: relative;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin: 0 auto;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            box-sizing: border-box;
+        }
+
+        @media print {
+            .page {
+                margin: 0;
+                box-shadow: none;
+                /* FIXED: Maintain exact A3 dimensions for print */
+                width: 297mm;
+                height: 420mm;
+                page-break-after: always;
+                page-break-inside: avoid;
+            }
+        }
+
+        .font-heading {
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.04em;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Premium Image Handling */
+        .poster-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* Crucial for filling the 3:2 slot with 4:3 images */
+            object-position: center;
+        }
+
+        /* Placeholder Pattern */
+        .placeholder-bg {
+            background-color: #f3f4f6;
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Image container constraints for print */
+        .image-container {
+            flex: 1 1 auto;
+            min-height: 200px;
+            max-height: calc(420mm - 15mm - 15mm - 280px - 140px);
+            /* A3 height minus padding and text/footer estimates */
+        }
+
+        /* Footer always visible */
+        .page-footer {
+            flex-shrink: 0;
+        }
+
+        /* Top text section */
+        .page-header {
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Instructions -->
+    <!-- Instructions Removed -->
+
+    <div id="poster-container" class="pt-20 print:pt-0"></div>
+
+    <script>
+        /* INSTRUCTIONS:
+           1. Generate your 10 images using Aspect Ratio 4:3 (Landscape).
+           2. Save them locally or copy their URLs.
+           3. Paste the path/URL into the 'img' field below.
+        */
+
+        const posters = [
+            {
+                id: 1,
+                title: "EMOTIONAL<br>WELL-BEING",
+                subtext: "Understand the impact of spinal cord injury on your emotional wellbeing and coping resources.",
+                color: "bg-blue-600",
+                text: "text-blue-600",
+                border: "border-blue-600",
+                // Prompt: Calm adult on park bench, sunlit garden, wide shot.
+                img: "./images/emotional.jpeg",
+                objectPosition: "center 20%" // Added for better framing
+            },
+            {
+                id: 2,
+                title: "BOWEL<br>MANAGEMENT",
+                subtext: "Approachable guidance on bowel health, routine maintenance, and strategies for managing functional changes.",
+                color: "bg-emerald-600",
+                text: "text-emerald-600",
+                border: "border-emerald-600",
+                img: "./images/bowels.jpeg",
+                qr: true,
+                qrImg: "./images/qr_bowel.png"
+            },
+            {
+                id: 3,
+                title: "SPINAL CORD<br>INJURY",
+                subtext: "A comprehensive overview of the spinal column, injury levels, and their specific effects on movement and sensation.",
+                color: "bg-indigo-600",
+                text: "text-indigo-600",
+                border: "border-indigo-600",
+                // Prompt: Wide 3D spine floating horizontally, glass vertebrae, white space.
+                img: "./images/sci.jpeg"
+            },
+            {
+                id: 4,
+                title: "PRESSURE<br>INJURIES",
+                subtext: "Essential prevention strategies: skin checks, pressure relief techniques, and long-term skin health maintenance.",
+                color: "bg-rose-600",
+                text: "text-rose-600",
+                border: "border-rose-600",
+                img: "./images/skin.jpeg",
+                qr: true,
+                qrImg: "./images/qr_skin.png"
+            },
+            {
+                id: 5,
+                title: "NUTRITION",
+                subtext: "Fuel the healing process. How a balanced diet supports recovery, weight management, and energy levels.",
+                color: "bg-orange-500",
+                text: "text-orange-500",
+                border: "border-orange-500",
+                // Prompt: Wide overhead shot of salmon bowl, lemons, nuts on wood table.
+                img: "./images/nutririon.jpeg"
+            },
+            {
+                id: 6,
+                title: "THE REHAB<br>JOURNEY",
+                subtext: "Navigating the team. Understanding the roles of physiotherapists, OTs, nurses, and doctors in supporting patient and family.",
+                color: "bg-teal-600",
+                text: "text-teal-600",
+                border: "border-teal-600",
+                // Prompt: Physio mat, resistance band, water bottle, wide studio floor.
+                img: "./images/rehab_jorney.jpeg"
+            },
+            {
+                id: 7,
+                title: "PAIN, SPASM<br>& DYSREFLEXIA",
+                subtext: "Understanding and treating neuropathic pain and muscle spasms associated with spinal cord injuries.",
+                color: "bg-purple-600",
+                text: "text-purple-600",
+                border: "border-purple-600",
+                // Prompt: Wide abstract torso silhouette, glowing red/orange nerves, dark background.
+                img: "./images/pain.jpeg"
+            },
+            {
+                id: 8,
+                title: "LET'S TALK<br>ABOUT SEX",
+                subtext: "An open discussion on sexual function, intimacy, and navigating relationships post-injury.",
+                color: "bg-pink-600",
+                text: "text-pink-600",
+                border: "border-pink-600",
+                // Prompt: Wide cinematic shot of holding hands on sofa, cozy background.
+                img: "./images/sexual_health.jpeg"
+            },
+            {
+                id: 9,
+                title: "RESEARCH<br>& SCI",
+                subtext: "The future of treatment. Updates on clinical research, technological breakthroughs, and upcoming trials.",
+                color: "bg-cyan-600",
+                text: "text-cyan-600",
+                border: "border-cyan-600",
+                // Prompt: Wide 3D blue DNA helix and spinal cord in white lab.
+                img: "./images/research.jpeg"
+            },
+            {
+                id: 10,
+                title: "URINARY<br>SYSTEM",
+                subtext: "Bladder anatomy and function, focusing on management plans and preventing urinary tract complications.",
+                color: "bg-sky-600",
+                text: "text-sky-600",
+                border: "border-sky-600",
+                img: "./images/bladder.jpeg",
+                qr: true,
+                qrImg: "./images/qr_bladder.png"
+            },
+            {
+                id: 11,
+                title: "LEISURE<br>& RECREATION",
+                subtext: "Reconnecting with hobbies, sports, and community activities. Strategies for accessing inclusive recreation.",
+                color: "bg-lime-600",
+                text: "text-lime-600",
+                border: "border-lime-600",
+                // Prompt: Person in wheelchair playing basketball or painting outdoors.
+                img: "./images/leisure.jpeg"
+            },
+            {
+                id: 12,
+                title: "LIFE AFTER<br>REHAB",
+                subtext: "Transitioning home, return to work, driving, and building a sustainable routine in the community.",
+                color: "bg-violet-600",
+                text: "text-violet-600",
+                border: "border-violet-600",
+                // Prompt: Person driving a car or working at a desk, sunlit window.
+                img: "./images/life_after.jpeg"
+            }
+        ];
+
+        const container = document.getElementById('poster-container');
+
+        posters.forEach(poster => {
+            const html = `
+                <div class="page p-[15mm]">
+                    
+                    <!-- TOP: Text -->
+                    <div class="page-header flex-none relative z-10">
+                        <div class="w-full mb-1 pb-2 border-b-[6px] ${poster.border}">
+                            <h2 class="font-heading font-black text-[65px] leading-none tracking-tight text-black uppercase">
+                                Topic of the Week
+                            </h2>
+                        </div>
+                        
+                        <!-- Family Welcome Note -->
+                        <div class="flex justify-end w-full -mt-2 mb-4">
+                             <span class="font-heading font-semibold text-2xl text-black/70 tracking-tight text-right max-w-[85%] leading-tight">
+                                Weekly education sessions for patients and families, designed to provide clarity, knowledge, and support through the challenges of recovery.
+                             </span>
+                        </div>
+
+                        <!-- Enhanced: Larger font, added prominent shadow, color-matched to footer -->
+                        <!-- Enhanced: Larger font, added prominent shadow, color-matched to footer -->
+                        <h1 class="font-heading font-black text-[110px] leading-[0.85] ${poster.text} mb-2 uppercase break-words tracking-tighter" style="text-shadow: 4px 4px 12px rgba(0,0,0,0.25);">${poster.title}</h1>
+                        
+                        <p class="font-heading font-medium text-[30px] text-black leading-[1.25] max-w-[95%]">
+                            ${poster.subtext}
+                        </p>
+                    </div>
+
+                    <!-- MIDDLE: Image Container -->
+                    <div class="image-container w-full relative my-6 overflow-hidden border-4 border-gray-100 placeholder-bg">
+                         <img src="${poster.img}" class="poster-image" alt="Visual for ${poster.title}" />
+                    </div>
+
+                    <!-- BOTTOM: Footer -->
+                    <div class="page-footer flex-none w-full ${poster.color} text-white p-6 flex justify-between items-center">
+                         <div class="flex flex-col">
+                            <span class="font-mono text-sm text-white/80 uppercase tracking-[0.2em] mb-1">Weekly Session</span>
+                            <span class="font-mono text-[28px] tracking-tight font-bold text-white leading-none">WEDNESDAY 3PM – 4PM</span>
+                            <span class="font-mono text-lg text-white/90 uppercase tracking-widest mt-1 font-bold">Speak to the Nurse In Charge for details</span>
+                        </div>
+                        
+                        <!-- QR Code / Location Group -->
+                        <div class="flex items-center gap-5">
+                            <!-- QR Codes Removed per request -->
+                            
+                            <div class="text-right flex flex-col items-end">
+                                <span class="font-mono text-sm text-white/80 uppercase tracking-[0.2em] mb-1">Location</span>
+                                <span class="font-mono text-[28px] text-white font-bold leading-none">SPINAL SEMINAR ROOM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            `;
+            container.innerHTML += html;
+        });
+    </script>
+</body>
+
+</html>

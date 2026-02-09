@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin & Pressure Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+            scroll-behavior: smooth;
+        }
+
+        .handout-section {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .handout-title {
+            font-weight: 900;
+            font-size: 1.25rem;
+            color: #be185d;
+            /* Pink/Rose for Skin */
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid #fce7f3;
+            padding-bottom: 0.5rem;
+        }
+
+        .content-text {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .nav-sticky {
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 50;
+            padding: 0.5rem;
+            overflow-x: auto;
+            white-space: nowrap;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-link {
+            padding: 0.5rem 1rem;
+            background: #f8fafc;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #64748b;
+            text-decoration: none;
+            border: 1px solid #e2e8f0;
+        }
+
+        .nav-link.active {
+            background: #be185d;
+            color: white;
+            border-color: #be185d;
+        }
+
+        .info-box {
+            background-color: #fdf2f8;
+            border: 1px solid #fce7f3;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .alert-box {
+            background-color: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 1rem;
+            margin: 1rem 0;
+            color: #991b1b;
+        }
+    </style>
+</head>
+
+<body class="pb-32">
+
+    <!-- Hero -->
+    <div class="bg-rose-700 text-white p-6 pb-12">
+        <h1 class="text-3xl font-black mb-2">Skin & Pressure</h1>
+        <p class="opacity-90">Prevention & Management Protocol</p>
+    </div>
+
+    <!-- Navigation -->
+    <div class="nav-sticky shadow-sm no-scrollbar">
+        <a href="#impact" class="nav-link">Impact of SCI</a>
+        <a href="#causes" class="nav-link">Causes</a>
+        <a href="#prevention" class="nav-link">Prevention</a>
+        <a href="#treatment" class="nav-link">Treatment</a>
+    </div>
+
+    <div class="max-w-2xl mx-auto p-4 -mt-6">
+
+        <!-- Impact of SCI -->
+        <section id="impact" class="handout-section">
+            <div class="handout-title">1. The Disruption: Impact of SCI</div>
+
+            <p class="content-text">
+                The skin is the body's largest organ, providing protection, temperature control, and sensation.
+                Spinal Cord Injury (SCI) significantly alters the skin's ability to protect and repair itself.
+            </p>
+
+            <div class="space-y-3 mt-4">
+                <div class="bg-gray-50 p-3 rounded border border-gray-200">
+                    <h3 class="font-bold text-gray-800 text-sm">Loss of Sensation</h3>
+                    <p class="text-xs text-gray-600 mt-1">The natural warning system (feeling pain or pressure) is
+                        compromised. Signals of impending tissue damage are not received.</p>
+                </div>
+                <div class="bg-gray-50 p-3 rounded border border-gray-200">
+                    <h3 class="font-bold text-gray-800 text-sm">Loss of Movement</h3>
+                    <p class="text-xs text-gray-600 mt-1">Inability to shift position independently prevents natural
+                        pressure relief.</p>
+                </div>
+                <div class="bg-gray-50 p-3 rounded border border-gray-200">
+                    <h3 class="font-bold text-gray-800 text-sm">Impaired Circulation</h3>
+                    <p class="text-xs text-gray-600 mt-1">Reduced autonomic control of blood flow slows the healing
+                        process.</p>
+                </div>
+                <!-- Added from full context -->
+                <div class="bg-gray-50 p-3 rounded border border-gray-200">
+                    <h3 class="font-bold text-gray-800 text-sm">Secretion & Regulation</h3>
+                    <p class="text-xs text-gray-600 mt-1">Skin normally excretes waste (salt/oils) and helps synthesize
+                        Vitamin D. These functions can be altered.</p>
+                </div>
+            </div>
+
+            <!-- Infographic -->
+            <div class="mt-6">
+                <h3 class="font-bold text-gray-800 text-sm mb-2">Anatomy & Pressure Points</h3>
+                <div class="bg-white p-2 rounded border border-gray-200 shadow-sm">
+                    <img src="images/skin_infographic.png" alt="Skin Anatomy and Pressure Points Diagram"
+                        class="w-full h-auto rounded">
+                </div>
+            </div>
+        </section>
+
+        <!-- Causes -->
+        <section id="causes" class="handout-section">
+            <div class="handout-title">2. Risk Factors & Threats</div>
+            <p class="content-text text-sm mb-4">
+                A pressure ulcer (bed sore) occurs when pressure cuts off blood supply to tissue, causing necrosis
+                (death).
+            </p>
+
+            <div class="grid grid-cols-2 gap-3">
+                <div class="info-box border-l-4 border-l-rose-500">
+                    <h4 class="font-bold text-rose-900 text-sm">Pressure</h4>
+                    <p class="text-xs text-gray-700 mt-1">Sustained loading over bony prominences (sacrum, heels, hips).
+                    </p>
+                </div>
+                <div class="info-box border-l-4 border-l-orange-500">
+                    <h4 class="font-bold text-orange-900 text-sm">Shearing</h4>
+                    <p class="text-xs text-gray-700 mt-1">Layers of skin sliding over deeper tissues (e.g., sliding down
+                        in bed).</p>
+                </div>
+                <div class="info-box border-l-4 border-l-yellow-500">
+                    <h4 class="font-bold text-yellow-900 text-sm">Friction</h4>
+                    <p class="text-xs text-gray-700 mt-1">Surface rubbing, such as during transfers.</p>
+                </div>
+                <div class="info-box border-l-4 border-l-blue-500">
+                    <h4 class="font-bold text-blue-900 text-sm">Moisture</h4>
+                    <p class="text-xs text-gray-700 mt-1">Maceration from sweat, urine, or feces makes skin soggy and
+                        vulnerable (Incontinence Associated Dermatitis).</p>
+                </div>
+                <!-- Added Burn details -->
+                <div class="info-box border-l-4 border-l-red-500 col-span-2">
+                    <h4 class="font-bold text-red-900 text-sm">Burns (Sensation Loss)</h4>
+                    <p class="text-xs text-gray-700 mt-1">Common risks: Sunburn, hot car upholstery, hot water pipes,
+                        electric blankets, and hot food/drink on lap.</p>
+                </div>
+            </div>
+
+            <!-- Compounding Factors -->
+            <div class="mt-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                <h3 class="font-bold text-slate-800 text-sm mb-2">Compounding Risk Factors</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-xs text-slate-600">
+                    <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>Physiological:</strong> Spasticity (rubbing), Scar tissue (fragile), Poor perfusion.
+                        </li>
+                        <li><strong>Health:</strong> Malnutrition (low protein), Anemia, Depression.</li>
+                    </ul>
+                    <ul class="list-disc pl-4 space-y-1">
+                        <li><strong>External:</strong> Medical devices (tubing, casts), Tight clothing/shoes.</li>
+                        <li><strong>Lifestyle:</strong> Smoking (vasoconstriction), Poor hydration.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Prevention -->
+        <section id="prevention" class="handout-section">
+            <div class="handout-title">3. Strategies for Defense</div>
+            <p class="content-text font-bold text-rose-800 text-sm mb-4">Prevention is significantly more effective than
+                treatment.</p>
+
+            <div class="space-y-6">
+                <!-- Inspection -->
+                <div>
+                    <h3 class="font-bold text-gray-800 border-b pb-2 mb-2">Daily Skin Inspection</h3>
+                    <ul class="list-disc pl-5 content-text text-sm space-y-1">
+                        <li><strong>Frequency:</strong> Twice daily (Morning and Night).</li>
+                        <li><strong>Method:</strong> Use a mirror or carer to check 100% of the skin surface.</li>
+                        <li><strong>Look For:</strong> Redness, warmth, duskiness (dark skin), or blisters.</li>
+                    </ul>
+                    <div class="alert-box py-2 px-3 mt-2">
+                        <p class="text-xs font-bold">Action: If redness is found, keep ALL pressure off the area until
+                            it has fully faded.</p>
+                    </div>
+                </div>
+
+                <!-- Positioning -->
+                <div>
+                    <h3 class="font-bold text-gray-800 border-b pb-2 mb-2">Pressure Relief</h3>
+                    <ul class="list-disc pl-5 content-text text-sm space-y-1">
+                        <li><strong>In Bed:</strong> Turn every 2 hours (acute phase). Use 30° lateral tilt to keep
+                            weight off sacrum/hips.</li>
+                        <li><strong>Safe Moving:</strong> Always use lift techniques or slide sheets. Never drag the
+                            skin (prevents shearing).</li>
+                        <li><strong>In Chair:</strong> Shift weight every 15 minutes. Reposition hourly.</li>
+                        <li><strong>Equipment:</strong> Ensure cushion is suitable and inflated correctly. No "doughnut"
+                            rings.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Treatment -->
+        <section id="treatment" class="handout-section">
+            <div class="handout-title">4. Vigilance & Treatment</div>
+
+            <div class="space-y-3">
+                <div class="bg-red-50 p-3 rounded border border-red-100">
+                    <span class="text-xs font-bold bg-red-200 text-red-800 px-2 py-0.5 rounded">Stage 1</span>
+                    <p class="text-sm font-bold text-red-900 mt-1">Redness / Non-blanchable erythema</p>
+                    <p class="text-xs text-red-800 mt-1"><strong>Action:</strong> Remove pressure immediately. Do not
+                        massage. Monitor daily.</p>
+                </div>
+
+                <div class="bg-red-50 p-3 rounded border border-red-100">
+                    <span class="text-xs font-bold bg-red-200 text-red-800 px-2 py-0.5 rounded">Stage 2</span>
+                    <p class="text-sm font-bold text-red-900 mt-1">Skin Loss (Blister/Abrasion)</p>
+                    <p class="text-xs text-red-800 mt-1"><strong>Action:</strong> Remove pressure. Clean and dress. Seek
+                        nursing review.</p>
+                </div>
+
+                <div class="bg-red-50 p-3 rounded border border-red-100">
+                    <span class="text-xs font-bold bg-red-200 text-red-800 px-2 py-0.5 rounded">Stage 3 & 4</span>
+                    <p class="text-sm font-bold text-red-900 mt-1">Deep Tissue Damage</p>
+                    <p class="text-xs text-red-800 mt-1"><strong>Action:</strong> Complex medical management required.
+                        Strict pressure removal. Potential surgery.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-slate-400 text-xs pb-8">
+            <p>© Austin Health - VSCS</p>
+            <p class="mt-1">Educational resource. Consult clinical staff for individual advice.</p>
+        </footer>
+
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="fixed bottom-0 left-0 w-full bg-white border-t p-4 flex justify-center shadow-lg z-50">
+        <a href="#" class="flex flex-col items-center text-xs font-bold text-gray-600">
+            <span class="text-2xl">🔝</span>
+            Top
+        </a>
+    </div>
+
+</body>
+
+</html>
